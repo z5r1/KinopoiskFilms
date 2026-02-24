@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">KinopoiskFilms</string>
+    <string name="popular_films">Популярные фильмы</string>
+    <string name="description_film">Описание фильма</string>
+    <string name="search_films">Поиск...</string>
+    <string name="year_film">Год выпуска: %1$s</string>
+    <string name="rating_film">Рейтинг: %1$s</string>
+    <string name="genre_film">Жанр: %1$s</string>
+    <string name="country_film">Страна: %1$s</string>
+    <string name="not_found_param">—</string>
+    <string name="error_loading_film_details">Описание фильма не найдено</string>
+    <string name="error_loading_films">Произошла ошибка при загрузке, попробуйте обновить страницу</string>
+    <string name="error_loading_401">Пустой или неправильный токен</string>
+    <string name="error_loading_402">Превышен лимит запросов</string>
+    <string name="error_loading_404">Не удалось загрузить данные</string>
+    <string name="error_loading_429">Слишком много запросов. Лимит 5 запросов в секунду</string>
+</resources>
