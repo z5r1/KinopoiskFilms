@@ -14,4 +14,13 @@
     <string name="error_loading_402">Превышен лимит запросов</string>
     <string name="error_loading_404">Не удалось загрузить данные</string>
     <string name="error_loading_429">Слишком много запросов. Лимит 5 запросов в секунду</string>
+    <string name="about_film">О фильме</string>
+    <string name="starring">В ролях</string>
+    <string name="where_to_watch">Где смотреть</string>
+    <string name="trailer">Трейлер</string>
+    <string name="trailer_not_available_title">Трейлер не доступен</string>
+    <string name="trailer_not_available_description">Вы можете посмотреть его на сайте видеохостинга.</string>
+    <string name="trailer_not_available_description_action">Смотреть</string>
+    <string name="open_with">Открыть с помощью</string>
+    <string name="no_browser_apps">Браузеры не установлены</string>
 </resources>

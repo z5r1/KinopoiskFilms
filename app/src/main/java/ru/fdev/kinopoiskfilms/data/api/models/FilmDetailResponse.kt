@@ -6,6 +6,7 @@ data class FilmDetailResponse(
     val nameEn: String?,
     val nameOriginal: String?,
     val posterUrl: String?,
+    val webUrl: String?,
     val description: String?,
     val year: Int?,
     val ratingKinopoisk: Double?,

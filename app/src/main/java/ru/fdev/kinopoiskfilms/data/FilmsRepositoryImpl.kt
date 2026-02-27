@@ -28,8 +28,12 @@ class FilmsRepositoryImpl(
     override fun searchFilms(keyword: String): Flow<PagingData<Film>> {
         return Pager(
             config = PagingConfig(pageSize = DEFAULT_PAGE_PAGING_SIZE, enablePlaceholders = false),
-            pagingSourceFactory = { FilmsSearchPagingSource(filmsApi, keyword) }
-        ).flow
+            pagingSourceFactory = { filmsDao.searchFilmsByName(keyword) }
+        ).flow.map { pagingData ->
+            pagingData.map { entity ->
+                entity.toFilm()
+            }
+        }
     }
 
     override fun getPopularFilms(): Flow<PagingData<Film>> {

@@ -14,6 +14,9 @@ interface FilmsDao {
     @Query("SELECT * FROM ${FilmDbEntity.FILMS_ITEMS_TABLE} ORDER BY rating DESC")
     fun pagingSourceFilmsByRating(): PagingSource<Int, FilmDbEntity>
 
+    @Query("SELECT * FROM ${FilmDbEntity.FILMS_ITEMS_TABLE} WHERE LOWER(title) LIKE '%' || LOWER(:searchQuery) || '%'")
+    fun searchFilmsByName(searchQuery: String): PagingSource<Int, FilmDbEntity>
+
     @Query("DELETE FROM ${FilmDbEntity.FILMS_ITEMS_TABLE}")
     suspend fun clearAll()
 }

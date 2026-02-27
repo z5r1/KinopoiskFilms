@@ -22,30 +22,35 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import ru.fdev.kinopoiskfilms.domain.FilmsRepository
 import ru.fdev.kinopoiskfilms.ui.screens.populars_films.models.FilmUi
+import ru.fdev.kinopoiskfilms.ui.screens.populars_films.models.SearchUiState
 import ru.fdev.kinopoiskfilms.ui.screens.populars_films.models.toFilmUi
 
 class PopularFilmsViewModel(private val filmsRepository: FilmsRepository) : ViewModel() {
-    private val _searchText = MutableStateFlow("")
-    val searchText: StateFlow<String> = _searchText
+    private val _searchState = MutableStateFlow(SearchUiState())
+    val searchState: StateFlow<SearchUiState> = _searchState
 
     val filmsPagingFlow: Flow<PagingData<FilmUi>> =
         filmsRepository.getPopularFilms().map { pagingData ->
             pagingData.map { film -> film.toFilmUi() }
         }.cachedIn(viewModelScope)
 
-    val searchFilmsPagingFlow: Flow<PagingData<FilmUi>> = _searchText
+    val searchFilmsPagingFlow: Flow<PagingData<FilmUi>> = _searchState
         .debounce(300)
-        .filter { it.isNotBlank() }
+        .filter { it.text.isNotBlank() }
         .distinctUntilChanged()
-        .flatMapLatest { query ->
-            filmsRepository.searchFilms(query)
+        .flatMapLatest { searchState ->
+            filmsRepository.searchFilms(searchState.text)
         }.map { pagingData ->
             pagingData.map { film -> film.toFilmUi() }
         }
         .cachedIn(viewModelScope)
 
     fun onChangeSearchText(searchText: String) {
-        _searchText.value = searchText
+        _searchState.value = _searchState.value.copy(text = searchText)
+    }
+
+    fun onChangeShowSearchField(isShow: Boolean) {
+        _searchState.value = _searchState.value.copy(isShowSearchField = isShow)
     }
 
     companion object {

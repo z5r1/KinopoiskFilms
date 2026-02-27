@@ -11,6 +11,7 @@ fun FilmDetailResponse.toFilmDetails() =
         id = kinopoiskId,
         title = nameRu ?: nameEn ?: nameOriginal,
         posterUrl = posterUrl,
+        webUrl = webUrl,
         year = year,
         rating = ratingKinopoisk,
         description = description,
